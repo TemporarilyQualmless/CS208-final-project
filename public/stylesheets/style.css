@@ -1,11 +1,41 @@
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  margin: 0;
+  font-family: 'Montserrat', Arial, sans-serif;
+  background-color: #F7F7F7;
+  color: #000000;
+}
+
+header, footer {
+  background-color: #10291D;
+  color:#F7F7F7;
+  padding: 20px;
+}
+
+header {
+  border-bottom: 3px solid #F7C64A;
+}
+
+.brand-name {
+  font-family: 'Italianno';
+  font-size: 48px;
+}
+
+h1, h2, h3 {
+  font-weight: normal;
+}
+
+main {
+  padding: 30px;
 }
 
 a {
-  color: #00B7FF;
+  color: #10291D;
 }
+
+header a {
+  color:#F7F7F7
+}
+
 
 .menu-pdf {
   width: 100%;
