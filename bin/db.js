@@ -6,9 +6,9 @@ let connection = null; // This variable is 'closed over'
 function createDbConnection() {
     if (!connection) {
         connection = mysql.createConnection({
-            host: 'localhost',
-            user: 'root',
-            password: '12345',
+            host: '127.0.0.1',
+            user: 'donuts_app',
+            password: 'cs208local',
             database: 'cs208demo'
         });
 
