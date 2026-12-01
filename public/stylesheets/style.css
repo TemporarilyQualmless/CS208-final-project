@@ -53,11 +53,6 @@ nav ul {
 
 }
 
-header .brand-name {
-  margin: 0;
-}
-
-
 @media (max-width: 800px) {
   header {
     flex-direction: column;
@@ -71,4 +66,9 @@ header .brand-name {
   main {
     padding: 15px;
   }
+}
+
+.logo {
+  width: 200px;
+  height: auto;
 }
