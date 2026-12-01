@@ -1,23 +1,30 @@
 extends layout
 
 block content
-  h1= title
-  p Welcome to #{title}
-  ol
-  each val in todos
-    li
-      span= val.task + ' - '
-      if val.completed > 0
-        span Completed
-      else
-        span Not Completed
-      form(method='POST' action='/delete')
-        input(type='hidden', name='id', value=val.id)
-        button(type='submit') Delete
+  main
+    section.intro
+      h1.brand-name= title
+      p Fresh donuts and coffee, with friendly service.
+      p Family-owned since 1992.
+      a(href='/menu') Take a look at our menu!
 
-  hr
-  h2 Add a new task
-  form(method='POST' action='/create')
-    label(for='task') Task:
-    input(type='text', name='task', id='task', required)
-    button(type='submit') Create Task
+    section 
+      h2 Order Online 
+      p Order donuts and coffee to your house! 
+      ul 
+        li 
+          a(href='https://www.grubhub.com/') Grub Hub
+        li 
+          a(href='https://www.ubereats.com/') Uber Eats 
+        li 
+          a(href='https://www.doordash.com/') Door Dash 
+        
+
+    section
+      h2 Visit Us 
+      p 123 Main Street, Downtown
+      p Phone: (555) 867-5309
+
+      h2 Hours
+      p Monday-Friday: 6AM-6PM
+      p Saturday-Sunday: 7AM-4PM

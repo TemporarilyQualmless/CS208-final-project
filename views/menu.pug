@@ -1,0 +1,11 @@
+extends layout 
+
+block content 
+  main
+    h1= title 
+    p Check out our timeless menu.
+
+    p 
+      a(href='/documents/downtown_donuts_menu.pdf') Link to our Menu 
+    
+    iframe.menu-pdf(src='documents/downtown_donuts_menu.pdf', title='Downtown Donuts Menu')

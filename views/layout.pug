@@ -1,7 +1,28 @@
 doctype html
-html
+html(lang='en')
   head
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
     title= title
+    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat&display=swap')
     link(rel='stylesheet', href='/stylesheets/style.css')
   body
+    header 
+      img.logo(src='/images/logo-dark.png', alt='Downtown Donuts, since 1992')
+
+      nav 
+        ul 
+          li 
+            a(href='/') Home 
+          li 
+            a(href='/menu') Menu 
+          li 
+            a(href='/about') About Us 
+          li 
+            a(href='/comments') Comments
+
     block content
+
+    footer 
+      p Downtown Donuts, family-operated since 1992.
+
