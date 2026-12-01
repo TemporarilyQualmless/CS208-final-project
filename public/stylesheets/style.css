@@ -13,10 +13,14 @@ header, footer {
 
 header {
   border-bottom: 3px solid #F7C64A;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
 
 .brand-name {
-  font-family: 'Italianno';
+  font-family: 'Italianno', cursive;
   font-size: 48px;
 }
 
@@ -36,9 +40,35 @@ header a {
   color:#F7F7F7
 }
 
-
 .menu-pdf {
   width: 100%;
   height: 75vh;
   border: none;
+}
+
+nav ul {
+  display: flex;
+  gap: 20px;
+  list-style-type: none;
+
+}
+
+header .brand-name {
+  margin: 0;
+}
+
+
+@media (max-width: 800px) {
+  header {
+    flex-direction: column;
+  }
+
+  nav ul{
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  main {
+    padding: 15px;
+  }
 }
