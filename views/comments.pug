@@ -1,5 +1,21 @@
 extends layout 
 
 block content 
-  h1= title 
-  p Share your experience with Downtown Donuts!
+  main
+    h1= title 
+    p Share your experience with Downtown Donuts!
+
+    section 
+      h2 Most Recent Comments:
+
+      if errorMessage 
+        p= errorMessage 
+      else if comments.length === 0
+        p There are no comments posted.
+      else
+        each comment in comments 
+          article 
+            h3= comment.name 
+            p= comment.message 
+            p= comment.created_at
+            
