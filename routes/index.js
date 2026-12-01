@@ -36,4 +36,32 @@ router.get('/comments', function(req, res, next) {
   });
 });
 
+/* POST a comment */
+router.post('/comments', function(req, res, next) {
+  if(!req.body){
+    return res.status(400).send('Provide a name and message.')
+  }
+
+  const name = req.body.name.trim();
+  const message = req.body.message.trim();
+
+  if(name.length === 0 || message.length === 0) {
+    return res.status(400).send('Name or comment cannot be empty.');
+  }
+
+  if(name.length > 30 || message.length > 400) {
+    return res.status(400).send('Name or comment exceeds the character limit.')
+  }
+
+
+  req.db.query('INSERT INTO comments (name, message) VALUES (?,?);', 
+    [name,message], function(err) {
+      if (err) {
+        return res.status(500).send('Unable to post comment.');
+      }
+      
+      res.redirect('/comments');
+    });
+});
+
 module.exports = router;

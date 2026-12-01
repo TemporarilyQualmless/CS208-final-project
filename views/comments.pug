@@ -6,6 +6,17 @@ block content
     p Share your experience with Downtown Donuts!
 
     section 
+      h2 Drop a Comment 
+      form(method='POST', action='/comments')
+        p
+          label(for='name') Name: 
+          input(type='text', id='name', name='name', maxlength='30', required)
+        p
+          label(for='message') Comment:
+          textarea(id='message', name='message', maxlength='400', rows='4', required)
+        button(type='submit') Post Comment
+
+    section 
       h2 Most Recent Comments:
 
       if errorMessage 
@@ -17,5 +28,5 @@ block content
           article 
             h3= comment.name 
             p= comment.message 
-            p= comment.created_at
+            p= comment.created_at.toLocaleString()
             
