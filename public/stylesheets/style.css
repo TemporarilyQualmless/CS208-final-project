@@ -72,3 +72,11 @@ nav ul {
   width: 200px;
   height: auto;
 }
+
+.intro {
+  text-align: center;
+}
+
+.section {
+  margin-bottom: 25px;
+}

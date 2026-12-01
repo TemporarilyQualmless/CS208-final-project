@@ -2,13 +2,29 @@ extends layout
 
 block content
   main
-    h1.brand-name= title
-    p Fresh donuts and coffee, with friendly service.
-    p Family-owned since 1992.
+    section.intro
+      h1.brand-name= title
+      p Fresh donuts and coffee, with friendly service.
+      p Family-owned since 1992.
+      a(href='/menu') Take a look at our menu!
 
-    h2 Visit Us 
-    p 1234 Capitol Blvd, Boise ID
+    section 
+      h2 Order Online 
+      p Order donuts and coffee to your house! 
+      ul 
+        li 
+          a(href='https://www.grubhub.com/') Grub Hub
+        li 
+          a(href='https://www.ubereats.com/') Uber Eats 
+        li 
+          a(href='https://www.doordash.com/') Door Dash 
+        
 
-    h2 Hours
-    p Monday-Friday: 6AM-6PM
-    p Saturday-Sunday: 7AM-4PM
+    section
+      h2 Visit Us 
+      p 123 Main Street, Downtown
+      p Phone: (555) 867-5309
+
+      h2 Hours
+      p Monday-Friday: 6AM-6PM
+      p Saturday-Sunday: 7AM-4PM
