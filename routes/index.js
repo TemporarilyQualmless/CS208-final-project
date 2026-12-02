@@ -18,20 +18,40 @@ router.get('/about', function(req, res, next) {
 
 /* GET comments page */
 router.get('/comments', function(req, res, next) {
-  req.db.query('SELECT * FROM comments ORDER BY id DESC LIMIT 10;', function(err, results) {
-    if (err) {
-      console.error('Error fetching comments:', err);
-      return res.status(500).render('comments', {
-        title: 'Customer Comments',
-        comments: [],
-        errorMessage: 'Unable to load comments.'
-      });
-    }
+   
+  let page = parseInt(req.query.page);
 
-    res.render('comments', {
-      title: 'Customer Comments',
-      comments: results,
-      errorMessage: ''
+  if (isNaN(page) || page < 1) {
+      page = 1;
+  }
+  const skip = (page - 1) * 10;  
+
+  req.db.query('SELECT COUNT(*) AS total FROM comments;', function(err, countResults) {
+    if (err) {
+      return res.status(500).send('Unable to load comments');
+    }
+    
+    const totalComments = countResults[0].total;
+    const hasNext = page * 10 < totalComments;
+
+    req.db.query('SELECT * FROM comments ORDER BY id DESC LIMIT 10 OFFSET ?;', [skip],
+      function(err, results) {
+      if (err) {
+        console.error('Error fetching comments:', err);
+        return res.status(500).render('comments', {
+          title: 'Customer Comments',
+          comments: [],
+          errorMessage: 'Unable to load comments.'
+        });
+      }
+
+      res.render('comments', {
+        title: 'Customer Comments',
+        comments: results,
+        errorMessage: '',
+        page: page,
+        hasNext: hasNext
+      });
     });
   });
 });

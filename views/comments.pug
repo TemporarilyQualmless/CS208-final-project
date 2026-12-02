@@ -29,4 +29,13 @@ block content
             h3= comment.name 
             p= comment.message 
             p= comment.created_at.toLocaleString()
-            
+
+      p Page #{page}
+
+      if page > 1
+        p
+          a(href='/comments?page=' + (page - 1)) Previous Page 
+
+      if hasNext 
+        p 
+          a(href='/comments?page=' + (page + 1)) Next Page      
