@@ -84,3 +84,53 @@ nav ul {
 .about {
   text-align: center;
 }
+
+.comments-page form {
+  border: 1px solid #10291D;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.comments-page label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.comments-page input, .comments-page textarea{
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.comments-page button {
+  background-color: #10291D;
+  color: #F7F7F7;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.comments-page article { 
+  border-bottom: 1px solid #10291D;
+  padding: 15px 0;
+}
+
+.comment-date {
+  font-size: 14px;
+  color: #10291D;
+}
+
+.pagination a {
+  background-color: #10291D;
+  color: #F7F7F7;
+  padding: 10px;
+  text-decoration: none;
+}
+
+.pagination a:hover, .pagination a:focus {
+  background-color: #F7C64A;
+  color: #10291D;
+}
