@@ -62,8 +62,8 @@ router.post('/comments', function(req, res, next) {
     return res.status(400).send('Provide a name and message.')
   }
 
-  const name = req.body.name.trim();
-  const message = req.body.message.trim();
+  const name = req.body.name.replace(/[<>]/g, '').trim();
+  const message = req.body.message.replace(/[<>]/g, '').trim();
 
   if(name.length === 0 || message.length === 0) {
     return res.status(400).send('Name or comment cannot be empty.');
