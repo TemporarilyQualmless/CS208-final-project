@@ -8,3 +8,9 @@ CREATE TABLE IF NOT EXISTS comments (
     message VARCHAR(400) NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE USER IF NOT EXISTS 'donuts_app'@'127.0.0.1'
+IDENTIFIED BY 'cs208local';
+
+GRANT SELECT, INSERT ON cs208demo.comments
+TO 'donuts_app'@'127.0.0.1';
